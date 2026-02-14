@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<title>For Maahnoor 💜</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1:#2a003d;
+    --bg2:#6a0dad;
+    --bg3:#c8a2c8;
+    --glass: rgba(255,255,255,0.12);
+    --glass2: rgba(255,255,255,0.10);
+    --border: rgba(255,255,255,0.18);
+    --shadow: rgba(0,0,0,0.28);
+    --white: rgba(255,255,255,0.92);
+    --lilac:#c8a2c8;
+    --blue:#6fb2ff;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    color:white;
+    background:
+      radial-gradient(900px 700px at 15% 10%, rgba(111,178,255,0.16), transparent 60%),
+      radial-gradient(900px 700px at 85% 30%, rgba(200,162,200,0.22), transparent 55%),
+      linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+    overflow-y:auto;
+    -webkit-font-smoothing:antialiased;
+    scroll-behavior:smooth;
+  }
+
+  /* soft floating ambience */
+  .floaties{
+    position:fixed; inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .floatie{
+    position:absolute;
+    font-size:22px;
+    opacity:0.45;
+    filter: drop-shadow(0 10px 12px rgba(0,0,0,0.25));
+    animation: drift linear infinite;
+    transform: translateY(120vh);
+    will-change: transform;
+  }
+  @keyframes drift{
+    from{ transform: translateY(120vh) translateX(0) rotate(0deg); }
+    to  { transform: translateY(-20vh) translateX(40px) rotate(200deg); }
+  }
+
+  /* sparkles */
+  .sparkle{
+    position:fixed;
+    width:8px; height:8px;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(255,255,255,1), rgba(255,182,255,0.55), rgba(255,255,255,0));
+    pointer-events:none;
+    animation: spark 900ms ease forwards;
+    filter: drop-shadow(0 0 12px rgba(255,182,255,0.5));
+    z-index:50;
+  }
+  @keyframes spark{
+    from{ opacity:1; transform: translate(0,0) scale(1); }
+    to  { opacity:0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    width:min(980px, 94vw);
+    margin: 24px auto 60px;
+  }
+
+  .card{
+    background: var(--glass);
+    border:1px solid var(--border);
+    border-radius:26px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 22px 60px var(--shadow);
+    overflow:hidden;
+  }
+
+  header{
+    padding: 22px 18px 14px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:14px;
+  }
+  .title{
+    text-align:left;
+    flex:1;
+    min-width:0;
+  }
+  .title h1{
+    margin:0;
+    font-family:"Playfair Display", serif;
+    font-size: clamp(1.6rem, 4.2vw, 2.6rem);
+    line-height:1.05;
+    letter-spacing:0.2px;
+  }
+  .title .sub{
+    margin:10px 0 0;
+    opacity:0.88;
+    line-height:1.55;
+    font-size:0.98rem;
+  }
+  .title .sub b{ color: rgba(255,255,255,0.95); }
+
+  .topActions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:flex-end;
+  }
+  .btn{
+    border:none;
+    border-radius:999px;
+    padding:10px 14px;
+    font-weight:700;
+    cursor:pointer;
+    transition: transform .15s ease, background .15s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    user-select:none;
+  }
+  .btn.primary{
+    background: var(--white);
+    color: #4b0082;
+  }
+  .btn.primary:hover{ transform: translateY(-1px); background:#fff; }
+  .btn.ghost{
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.95);
+    border:1px solid rgba(255,255,255,0.18);
+  }
+  .btn.ghost:hover{ transform: translateY(-1px); background: rgba(255,255,255,0.16); }
+
+  .bar{
+    height:1px;
+    background: rgba(255,255,255,0.16);
+  }
+
+  main{
+    padding: 18px;
+  }
+
+  .stage{
+    display:none;
+    animation: fadeIn 520ms ease;
+  }
+  .stage.active{ display:block; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+
+  .panel{
+    background: var(--glass2);
+    border:1px solid rgba(255,255,255,0.16);
+    border-radius: 22px;
+    padding: 18px;
+  }
+
+  .row{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:14px;
+  }
+
+  .bigText{
+    text-align:left;
+    line-height:1.85;
+    font-size:1.05rem;
+    opacity:0.96;
+  }
+  .bigText .accentBlue{ color: var(--blue); font-weight:700; }
+  .bigText .accentLilac{ color: rgba(255,255,255,0.98); text-shadow: 0 0 14px rgba(200,162,200,0.55); font-weight:700; }
+
+  .navRow{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:space-between;
+    margin-top:14px;
+  }
+  .navLeft,.navRight{ display:flex; gap:10px; flex-wrap:wrap; }
+
+  /* GAME canvas */
+  .gameWrap{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    align-items:center;
+  }
+  canvas{
+    width: min(860px, 100%);
+    height: auto;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.10);
+    border:1px solid rgba(255,255,255,0.14);
+  }
+  .hud{
+    width: min(860px, 100%);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:10px;
+    align-items:center;
+    opacity:0.95;
+  }
+  .pill{
+    background: rgba(0,0,0,0.14);
+    border:1px solid rgba(255,255,255,0.16);
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-weight:700;
+  }
+  .note{
+    opacity:0.85;
+    line-height:1.5;
+    font-size:0.95rem;
+  }
+
+  /* quiz */
+  .quizBox{
+    margin-top:12px;
+    background: rgba(0,0,0,0.12);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius: 18px;
+    padding: 14px;
+    text-align:left;
+  }
+  .quizTitle{
+    font-weight:800;
+    margin:0 0 10px;
+    letter-spacing:0.2px;
+  }
+  .choices{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .choice{
+    background: rgba(255,255,255,0.10);
+    border:1px solid rgba(255,255,255,0.16);
+    border-radius: 16px;
+    padding: 12px;
+    cursor:pointer;
+    transition: transform .12s ease, background .12s ease;
+    user-select:none;
+  }
+  .choice:hover{
+    transform: translateY(-1px);
+    background: rgba(255,255,255,0.16);
+  }
+  .status{
+    margin-top:10px;
+    min-height: 22px;
+    font-weight:800;
+    opacity:0.95;
+  }
+
+  /* envelope preview */
+  .envelopeBig{
+    width:min(860px, 100%);
+    margin: 12px auto 0;
+    background: rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius: 26px;
+    padding: 22px;
+    text-align:left;
+    position:relative;
+    overflow:hidden;
+  }
+  .envelopeBig::before{
+    content:"";
+    position:absolute; inset:-60px;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.10), transparent 55%),
+                radial-gradient(circle at 70% 70%, rgba(255,182,255,0.12), transparent 55%);
+    transform: rotate(8deg);
+  }
+  .envelopeInner{
+    position:relative;
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:10px;
+  }
+  .envelopeTitle{
+    font-family:"Playfair Display", serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin:0;
+  }
+  .envelopeHint{
+    opacity:0.88;
+    line-height:1.7;
+    margin:0;
+  }
+
+  audio{display:none;}
+</style>
+</head>
+<body>
+
+<div class="floaties" id="floaties"></div>
+
+<audio id="song" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="wrap">
+  <div class="card">
+
+    <header>
+      <div class="title">
+        <h1>
+          <span style="color:#ffb6ff">H</span><span style="color:#b6cfff">a</span><span style="color:#ffd6f5">p</span><span style="color:#fff">p</span><span style="color:#c6a8ff">y</span>
+          <span style="color:#fff"> </span>
+          <span style="color:#ffb6ff">V</span><span style="color:#ffd6f5">a</span><span style="color:#c6a8ff">l</span><span style="color:#b6cfff">e</span><span style="color:#fff">n</span><span style="color:#ffd6f5">t</span><span style="color:#c6a8ff">i</span><span style="color:#ffb6ff">n</span><span style="color:#fff">e</span><span style="color:#ffd6f5">s</span>
+          <span style="color:#fff"> </span>
+          <span style="color:#ffd6f5">D</span><span style="color:#c6a8ff">a</span><span style="color:#ffb6ff">y</span>
+          <span style="color:#fff"> </span>
+          <span style="color:#ffb6ff">M</span><span style="color:#ffd6f5">a</span><span style="color:#b6cfff">a</span><span style="color:#fff">h</span><span style="color:#c6a8ff">n</span><span style="color:#ffd6f5">o</span><span style="color:#ffb6ff">o</span><span style="color:#fff">r</span>
+          💜
+        </h1>
+        <p class="sub">
+          a small present for <b>now</b> 🌙
+          you can go forward or go back anytime 😌
+        </p>
+      </div>
+
+      <div class="topActions">
+        <button class="btn ghost" id="musicBtn">▶️ play song</button>
+        <button class="btn ghost" id="restartBtn">🔁 restart</button>
+      </div>
+    </header>
+
+    <div class="bar"></div>
+
+    <main>
+
+      <!-- STAGE 0 INTRO -->
+      <section class="stage active" id="stage0">
+        <div class="panel">
+          <div class="bigText">
+            hi Maahnoor 💜<br><br>
+            this is just something soft for today 🌙<br>
+            no pressure no expectations 😌<br><br>
+            you can treat it like a little moment<br>
+            something you open and feel and smile at<br><br>
+            if you want to play we play 🎮<br>
+            if you want to just read we read 📖<br>
+            either way im here in the same place in the same feeling<br><br>
+            whenever youre ready we start ✨
+          </div>
+
+          <div class="navRow">
+            <div class="navLeft"></div>
+            <div class="navRight">
+              <button class="btn primary" onclick="go(1)">continue 💜</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 1 GAME 1 -->
+      <section class="stage" id="stage1">
+        <div class="panel">
+          <div class="row">
+            <div class="bigText">
+              game 1 🎮<br>
+              catch roses 🌹 and lilacs 💜<br>
+              avoid bombs 💣<br>
+              you have 60 seconds ⏳<br><br>
+              threshold to unlock continue is <b>25</b> 😌
+            </div>
+
+            <div class="gameWrap">
+              <div class="hud">
+                <div class="pill" id="g1Time">⏳ 60</div>
+                <div class="pill" id="g1Score">score 0</div>
+                <div class="pill" id="g1Goal">goal 25</div>
+              </div>
+
+              <canvas id="g1" width="900" height="420"></canvas>
+
+              <div class="note" id="g1Note">
+                tap the emojis before they disappear ✨<br>
+                if you tap a bomb it restarts 💣
+              </div>
+
+              <div class="navRow">
+                <div class="navLeft">
+                  <button class="btn ghost" onclick="go(0)">back</button>
+                  <button class="btn ghost" onclick="startGame1()">start</button>
+                </div>
+                <div class="navRight">
+                  <button class="btn primary" id="g1Continue" onclick="go(2)" disabled style="opacity:.45;pointer-events:none;">
+                    continue 💜
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- STAGE 2 GAME 2 -->
+      <section class="stage" id="stage2">
+        <div class="panel">
+          <div class="row">
+            <div class="bigText">
+              game 2 🎮<br>
+              catch the hearts 💞<br>
+              only hearts count 💜<br>
+              stars are fake ✨<br>
+              tap the wrong thing and it restarts 😭<br>
+              you have 60 seconds ⏳<br><br>
+              threshold to unlock continue is <b>30</b> 😌
+            </div>
+
+            <div class="gameWrap">
+              <div class="hud">
+                <div class="pill" id="g2Time">⏳ 60</div>
+                <div class="pill" id="g2Score">score 0</div>
+                <div class="pill" id="g2Goal">goal 30</div>
+              </div>
+
+              <canvas id="g2" width="900" height="420"></canvas>
+
+              <div class="note">
+                tap 💜 💞 💖 only<br>
+                if you tap ✨ or 💣 it restarts
+              </div>
+
+              <div class="navRow">
+                <div class="navLeft">
+                  <button class="btn ghost" onclick="go(1)">back</button>
+                  <button class="btn ghost" onclick="startGame2()">start</button>
+                </div>
+                <div class="navRight">
+                  <button class="btn primary" id="g2Continue" onclick="go(3)" disabled style="opacity:.45;pointer-events:none;">
+                    continue 💜
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3 POEM + QUESTIONS -->
+      <section class="stage" id="stage3">
+        <div class="panel">
+          <div class="bigText" id="poemBox"></div>
+
+          <div class="quizBox" id="quizBox" style="display:none;">
+            <div class="quizTitle" id="quizTitle"></div>
+            <div class="choices" id="choices"></div>
+            <div class="status" id="quizStatus"></div>
+          </div>
+
+          <div class="navRow">
+            <div class="navLeft">
+              <button class="btn ghost" onclick="go(2)">back</button>
+              <button class="btn ghost" id="poemPrev" onclick="poemPrev()">previous</button>
+            </div>
+            <div class="navRight">
+              <button class="btn primary" id="poemNext" onclick="poemNext()">continue 💜</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4 ENVELOPE TEASE -->
+      <section class="stage" id="stage4">
+        <div class="panel">
+          <div class="bigText">
+            okay 😌<br><br>
+            now the part that feels like a secret ✨<br>
+            something that sits there and makes you curious<br>
+            like you want to open it right now 😭<br><br>
+            but its waiting for april 2 2026 💜<br>
+            and when it opens it is not small<br>
+            it is personal<br>
+            it is yours
+          </div>
+
+          <div class="envelopeBig">
+            <div class="envelopeInner">
+              <h2 class="envelopeTitle">✉️ the envelope</h2>
+              <p class="envelopeHint">
+                locked on purpose 😌<br>
+                so the anticipation can breathe a little<br>
+                so the moment can arrive properly<br>
+                so your birthday can feel like a real opening
+              </p>
+              <div class="navRow" style="margin:0;">
+                <div class="navLeft">
+                  <button class="btn ghost" onclick="go(3)">back</button>
+                </div>
+                <div class="navRight">
+                  <button class="btn primary" onclick="location.href='envelope.html'">
+                    go to envelope ✉️
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+/* ---------- ambience floaties ---------- */
+(function(){
+  const wrap = document.getElementById("floaties");
+  const icons = ["💜","🌹","✨","💖","💞","🌙"];
+  for(let i=0;i<22;i++){
+    const s=document.createElement("div");
+    s.className="floatie";
+    s.textContent=icons[Math.floor(Math.random()*icons.length)];
+    s.style.left=(Math.random()*100)+"vw";
+    s.style.animationDelay=(Math.random()*10)+"s";
+    s.style.animationDuration=(10+Math.random()*16)+"s";
+    s.style.fontSize=(16+Math.random()*18)+"px";
+    s.style.opacity=(0.25+Math.random()*0.35);
+    wrap.appendChild(s);
+  }
+})();
+
+/* ---------- music ---------- */
+const song = document.getElementById("song");
+song.volume = 0.18;
+const musicBtn = document.getElementById("musicBtn");
+let musicOn = false;
+
+async function toggleMusic(){
+  try{
+    if(!musicOn){
+      await song.play();
+      musicOn = true;
+      musicBtn.textContent = "🔊 playing";
+    }else{
+      song.pause();
+      musicOn = false;
+      musicBtn.textContent = "▶️ play song";
+    }
+  }catch(e){
+    musicBtn.textContent = "▶️ tap to play";
+  }
+}
+musicBtn.addEventListener("click", toggleMusic);
+// also try on first user gesture
+window.addEventListener("pointerdown", () => {
+  if(!musicOn) toggleMusic();
+}, { once:true });
+
+/* ---------- restart ---------- */
+document.getElementById("restartBtn").addEventListener("click", () => location.reload());
+
+/* ---------- nav stages ---------- */
+function go(n){
+  document.querySelectorAll(".stage").forEach(s=>s.classList.remove("active"));
+  document.getElementById("stage"+n).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- sparkles ---------- */
+function sparkAt(x,y){
+  for(let i=0;i<10;i++){
+    const sp=document.createElement("div");
+    sp.className="sparkle";
+    sp.style.left = x + "px";
+    sp.style.top  = y + "px";
+    sp.style.setProperty("--dx", (Math.random()*120-60)+"px");
+    sp.style.setProperty("--dy", (Math.random()*120-60)+"px");
+    document.body.appendChild(sp);
+    setTimeout(()=>sp.remove(), 950);
+  }
+}
+function sparkCenter(){
+  const rect = document.querySelector(".card").getBoundingClientRect();
+  sparkAt(rect.left + rect.width*0.65, rect.top + rect.height*0.35);
+}
+/* =========================================================
+   GAME 1: roses + lilacs 60s, avoid bombs, 2s lifespan
+   ========================================================= */
+const g1Canvas = document.getElementById("g1");
+const g1Ctx = g1Canvas.getContext("2d");
+let g1Items = [];
+let g1Score = 0;
+let g1Time = 60;
+let g1Run = false;
+let g1TimerId = null;
+const g1Goal = 25;
+
+function startGame1(){
+  g1Items = [];
+  g1Score = 0;
+  g1Time = 60;
+  g1Run = true;
+
+  document.getElementById("g1Score").textContent = "score " + g1Score;
+  document.getElementById("g1Time").textContent  = "⏳ " + g1Time;
+
+  // lock continue until goal reached
+  lockBtn("g1Continue", true);
+
+  if(g1TimerId) clearInterval(g1TimerId);
+  g1TimerId = setInterval(()=>{
+    if(!g1Run) return;
+    g1Time--;
+    document.getElementById("g1Time").textContent = "⏳ " + g1Time;
+    if(g1Time<=0){
+      g1Run = false;
+      clearInterval(g1TimerId);
+      // if she reached goal, unlock continue, else keep it locked and let her retry
+      if(g1Score>=g1Goal){
+        unlockBtn("g1Continue");
+        document.getElementById("g1Note").textContent = "you won 😌 you can continue 💜 or play again";
+      }else{
+        document.getElementById("g1Note").textContent = "time ended ⏳ you can try again if you want 😌";
+      }
+    }
+  },1000);
+
+  requestAnimationFrame(g1Loop);
+}
+
+function g1Spawn(){
+  // spawn rate tuned for mobile speed
+  if(Math.random() < 0.10){
+    const isBomb = Math.random() < 0.12;
+    const emoji = isBomb ? "💣" : (Math.random()<0.5 ? "🌹" : "💜");
+    g1Items.push({
+      x: 40 + Math.random()*(g1Canvas.width-80),
+      y: 40 + Math.random()*(g1Canvas.height-90),
+      emoji,
+      born: performance.now(),
+      life: 3200 // 2 seconds
+    });
+  }
+}
+
+function g1Loop(t){
+  if(!g1Run){
+    g1Draw(); // final draw
+    return;
+  }
+  g1Spawn();
+
+  // remove expired
+  const now = performance.now();
+  g1Items = g1Items.filter(it => (now - it.born) < it.life);
+
+  g1Draw();
+  requestAnimationFrame(g1Loop);
+}
+
+function g1Draw(){
+  g1Ctx.clearRect(0,0,g1Canvas.width,g1Canvas.height);
+
+  // soft vignette
+  const grd = g1Ctx.createRadialGradient(
+    g1Canvas.width*0.5, g1Canvas.height*0.5, 40,
+    g1Canvas.width*0.5, g1Canvas.height*0.5, g1Canvas.width*0.7
+  );
+  grd.addColorStop(0,"rgba(255,255,255,0.04)");
+  grd.addColorStop(1,"rgba(0,0,0,0.06)");
+  g1Ctx.fillStyle = grd;
+  g1Ctx.fillRect(0,0,g1Canvas.width,g1Canvas.height);
+
+  g1Ctx.font = "42px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif";
+  g1Ctx.textAlign = "center";
+  g1Ctx.textBaseline = "middle";
+
+  for(const it of g1Items){
+    g1Ctx.fillText(it.emoji, it.x, it.y);
+  }
+}
+
+g1Canvas.addEventListener("pointerdown", (e)=>{
+  const rect = g1Canvas.getBoundingClientRect();
+  const x = (e.clientX-rect.left) * (g1Canvas.width/rect.width);
+  const y = (e.clientY-rect.top)  * (g1Canvas.height/rect.height);
+
+  // hit test
+  let hitIndex = -1;
+  for(let i=0;i<g1Items.length;i++){
+    const it=g1Items[i];
+    const dx = it.x-x, dy=it.y-y;
+    if(dx*dx + dy*dy < 52*52){
+      hitIndex=i; break;
+    }
+  }
+  if(hitIndex===-1) return;
+
+  const it = g1Items[hitIndex];
+  if(it.emoji==="💣"){
+    sparkAt(e.clientX,e.clientY);
+    alert("boom 😭 restarting");
+    startGame1();
+    return;
+  }
+
+  // good
+  g1Items.splice(hitIndex,1);
+  g1Score++;
+  document.getElementById("g1Score").textContent = "score " + g1Score;
+  sparkAt(e.clientX,e.clientY);
+
+  if(g1Score>=g1Goal){
+    unlockBtn("g1Continue");
+    document.getElementById("g1Note").textContent = "goal reached 😌 you can continue 💜 or keep playing";
+  }
+});
+
+/* =========================================================
+   GAME 2: hearts only 60s, wrong tap restarts, 2s life
+   ========================================================= */
+const g2Canvas = document.getElementById("g2");
+const g2Ctx = g2Canvas.getContext("2d");
+let g2Items = [];
+let g2Score = 0;
+let g2Time = 60;
+let g2Run = false;
+let g2TimerId = null;
+const g2Goal = 30;
+
+function startGame2(){
+  g2Items = [];
+  g2Score = 0;
+  g2Time = 60;
+  g2Run = true;
+
+  document.getElementById("g2Score").textContent = "score " + g2Score;
+  document.getElementById("g2Time").textContent  = "⏳ " + g2Time;
+
+  lockBtn("g2Continue", true);
+
+  if(g2TimerId) clearInterval(g2TimerId);
+  g2TimerId = setInterval(()=>{
+    if(!g2Run) return;
+    g2Time--;
+    document.getElementById("g2Time").textContent = "⏳ " + g2Time;
+    if(g2Time<=0){
+      g2Run = false;
+      clearInterval(g2TimerId);
+      if(g2Score>=g2Goal){
+        unlockBtn("g2Continue");
+      }
+    }
+  },1000);
+
+  requestAnimationFrame(g2Loop);
+}
+
+function g2Spawn(){
+  if(Math.random() < 0.12){
+    const roll = Math.random();
+    let emoji = "💜"; // good
+    let good = true;
+
+    if(roll < 0.70){
+      emoji = ["💜","💞","💖"][Math.floor(Math.random()*3)];
+      good = true;
+    }else if(roll < 0.92){
+      emoji = "✨"; good = false;
+    }else{
+      emoji = "💣"; good = false;
+    }
+
+    g2Items.push({
+      x: 40 + Math.random()*(g2Canvas.width-80),
+      y: -40,
+      vy: 1.6,
+      emoji,
+      good,
+      born: performance.now(),
+      life: 3600
+    });
+  }
+}
+
+function g2Loop(){
+  if(!g2Run){
+    g2Draw();
+    return;
+  }
+  g2Spawn();
+  const now = performance.now();
+
+  for(const it of g2Items){
+    it.y += it.vy;
+  }
+
+  g2Items = g2Items.filter(it => (now - it.born) < it.life && it.y < g2Canvas.height + 60);
+  g2Draw();
+  requestAnimationFrame(g2Loop);
+}
+
+function g2Draw(){
+  g2Ctx.clearRect(0,0,g2Canvas.width,g2Canvas.height);
+  g2Ctx.font = "42px Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif";
+  g2Ctx.textAlign="center";
+  g2Ctx.textBaseline="middle";
+  for(const it of g2Items){
+    g2Ctx.fillText(it.emoji, it.x, it.y);
+  }
+}
+
+g2Canvas.addEventListener("pointerdown", (e)=>{
+  const rect = g2Canvas.getBoundingClientRect();
+  const x = (e.clientX-rect.left) * (g2Canvas.width/rect.width);
+  const y = (e.clientY-rect.top)  * (g2Canvas.height/rect.height);
+
+  let hitIndex=-1;
+  for(let i=0;i<g2Items.length;i++){
+    const it=g2Items[i];
+    const dx=it.x-x, dy=it.y-y;
+    if(dx*dx+dy*dy < 52*52){
+      hitIndex=i; break;
+    }
+  }
+  if(hitIndex===-1) return;
+
+  const it=g2Items[hitIndex];
+
+  if(!it.good){
+    sparkAt(e.clientX,e.clientY);
+    alert("wrong 😭 restarting");
+    startGame2();
+    return;
+  }
+
+  g2Items.splice(hitIndex,1);
+  g2Score++;
+  document.getElementById("g2Score").textContent = "score " + g2Score;
+  sparkAt(e.clientX,e.clientY);
+
+  if(g2Score>=g2Goal){
+    unlockBtn("g2Continue");
+  }
+});
+
+/* ---------- button helpers ---------- */
+function unlockBtn(id){
+  const b=document.getElementById(id);
+  b.disabled=false;
+  b.style.opacity="1";
+  b.style.pointerEvents="auto";
+}
+function lockBtn(id, hard){
+  const b=document.getElementById(id);
+  b.disabled=true;
+  b.style.opacity=".45";
+  b.style.pointerEvents="none";
+  if(hard){}
+}
+/* =========================================================
+   POEM + QUESTIONS
+   Deep, longer, your vibe, with choices, no pressure
+   ========================================================= */
+const poemBox = document.getElementById("poemBox");
+const quizBox = document.getElementById("quizBox");
+const quizTitle = document.getElementById("quizTitle");
+const choicesEl = document.getElementById("choices");
+const quizStatus = document.getElementById("quizStatus");
+
+let poemIndex = 0;
+
+// NEW: remember which quiz steps have been answered (so she can read calmly)
+const quizAfterShown = {};
+
+const poemFlow = [
+  {
+    type:"text",
+    text:
+`Maahnoor 💜
+
+an angel is not something you come across easily
+not in real life
+not in ordinary days
+not in a world that moves fast and forgets to feel
+
+some people are common
+some moments are common
+but you are a rarity
+
+and i mean that without trying to sound big
+just honest
+
+you are the kind of person that feels like
+if the world had a softer color
+it would be you
+
+not loud
+not showy
+just present
+just real
+just warm
+
+and today is not about proving anything
+today is about now
+about a small moment you can choose to keep
+or choose to smile at
+or choose to come back to later
+
+so if you want
+stay here with me for a bit 🌙`
+  },
+
+  {
+    type:"quiz",
+    q:"quick little memory 😌 your favorite color is",
+    answers:[
+      {t:"lilac 💜", ok:true},
+      {t:"neon green 💚", ok:false},
+      {t:"orange 🧡", ok:false}
+    ],
+    after:
+`of course its lilac 💜
+
+lilac is gentle and pretty
+but it is not weak
+it stays soft while still being strong
+
+and that is you
+soft in the way you speak
+strong in the way you stand
+beautiful in the way you exist
+
+you are not just a color
+you are the feeling that color gives`
+  },
+
+  {
+    type:"quiz",
+    q:"and my favorite color is",
+    answers:[
+      {t:"blue 💙", ok:true},
+      {t:"red ❤️", ok:false},
+      {t:"black 🖤", ok:false}
+    ],
+    after:
+`blue 💙
+
+blue is calm
+blue is depth
+blue is the part of the ocean that people respect
+
+and if im blue
+then you are lilac
+the sky at sunset
+the part that makes calm feel romantic`
+  },
+
+  {
+    type:"text",
+    text:
+`we are long distance
+so love has to be smarter than distance
+
+it has to be patience
+it has to be trust
+it has to be choosing each other
+even when the world tries to distract
+
+and i know we have had moments
+small misunderstandings
+tone changes
+timing
+stress
+the little things that can turn big if you let them
+
+but we dont just disappear
+we come back
+we fix
+we learn
+we grow
+
+that is real
+that is rare too`
+  },
+
+  {
+    type:"quiz",
+    q:"the day we met online 💫",
+    answers:[
+      {t:"29 march 2025 🌙", ok:true},
+      {t:"14 february 2025 💘", ok:false},
+      {t:"1 january 2025 🎆", ok:false}
+    ],
+    after:
+`29 march 2025 🌙
+
+that day did not scream
+but it started something that keeps building
+
+some beginnings are quiet
+because they are meant to last`
+  },
+
+  {
+    type:"quiz",
+    q:"the day we said i love you with full hearts 💞",
+    answers:[
+      {t:"17 april 2025 💜", ok:true},
+      {t:"2 april 2025 🎂", ok:false},
+      {t:"10 june 2025 ☀️", ok:false}
+    ],
+    after:
+`17 april 2025 💞
+
+i remember the feeling more than the date
+but the date matters because it proves something
+
+we didnt say it carelessly
+we said it with weight
+with meaning
+with intention`
+  },
+
+  {
+    type:"quiz",
+    q:"how old were we when we met 😌",
+    answers:[
+      {t:"you 18 and me 19 ✨", ok:true},
+      {t:"both 20 😭", ok:false},
+      {t:"you 17 and me 18 😅", ok:false}
+    ],
+    after:
+`18 and 19 ✨
+
+young enough to dream without fear
+old enough to feel what is real
+
+and you Maahnoor
+you were already the kind of person
+who carries herself like she knows her worth
+even when she is being sweet`
+  },
+
+  {
+    type:"quiz",
+    q:"your favorite foods 😋",
+    answers:[
+      {t:"shawarma doner burger and fries cookies 🍟🌯🍪", ok:true},
+      {t:"plain rice only 🍚", ok:false},
+      {t:"only salad forever 🥗", ok:false}
+    ],
+    after:
+`that is you 😌
+
+you are not one mood
+you are not one flavor
+you are not one season
+
+you are variety
+you are warmth
+you are comfort
+you are that feeling of being full and safe`
+  },
+
+  {
+    type:"text",
+    text:
+`and that is why this day matters
+
+not because the internet said it matters
+not because the world expects something
+
+but because its a clean excuse
+to say what i already feel
+
+i admire you
+i respect you
+i like the way your mind moves
+i like the way you care
+i like the way you can be soft and still be sharp
+i like the way you can laugh and still be serious
+i like the way you can love and still protect yourself
+
+and i like that you are you
+not trying to be anyone else
+
+today is a present for now
+a small experience
+a small moment
+something you can choose to keep
+
+and there is one more thing waiting after this
+not for pressure
+not for control
+just for timing
+for a proper moment
+
+so when you are ready
+we go there 💜`
+  },
+];
+
+function renderPoemStep(){
+  const step = poemFlow[poemIndex];
+  quizStatus.textContent = "";
+  choicesEl.innerHTML = "";
+  quizBox.style.display = "none";
+
+  // keep button text same logic (unchanged vibe)
+  const nextBtn = document.getElementById("poemNext");
+  nextBtn.textContent = (poemIndex >= poemFlow.length-1) ? "continue to the envelope ✉️" : "continue 💜";
+
+  if(step.type==="text"){
+    poemBox.innerHTML = step.text
+      .replaceAll("Maahnoor", `<span class="accentLilac">Maahnoor</span>`)
+      .replaceAll("blue", `<span class="accentBlue">blue</span>`)
+      .replaceAll("\n","<br>");
+    poemBox.classList.remove("show");
+    setTimeout(()=>poemBox.classList.add("show"), 50);
+    return;
+  }
+
+  // quiz step
+  if(quizAfterShown[poemIndex]){
+    // show "after" text and wait for her to press continue
+    poemBox.innerHTML = step.after.replaceAll("\n","<br>");
+    return;
+  }
+
+  poemBox.innerHTML = step.q;
+  quizBox.style.display = "block";
+  quizTitle.textContent = step.q;
+
+  step.answers.forEach(a=>{
+    const div=document.createElement("div");
+    div.className="choice";
+    div.textContent=a.t;
+    div.addEventListener("click",(e)=>{
+      if(a.ok){
+        quizStatus.textContent = "correct 💜";
+        sparkAt(e.clientX,e.clientY);
+
+        // show after text but DO NOT auto advance anymore
+        quizAfterShown[poemIndex] = true;
+        quizBox.style.display = "none";
+        poemBox.innerHTML = step.after.replaceAll("\n","<br>");
+      }else{
+        quizStatus.textContent = "try again 😌";
+        sparkAt(e.clientX,e.clientY);
+      }
+    });
+    choicesEl.appendChild(div);
+  });
+}
+
+function poemNext(){
+  const step = poemFlow[poemIndex];
+
+  // if quiz, she must answer first — then she chooses when to continue
+  if(step && step.type==="quiz" && !quizAfterShown[poemIndex]){
+    sparkCenter();
+    quizStatus.textContent = "pick an option 😌";
+    return;
+  }
+
+  poemIndex++;
+  if(poemIndex >= poemFlow.length){
+    go(4);
+    return;
+  }
+  renderPoemStep();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function poemPrev(){
+  poemIndex = Math.max(0, poemIndex-1);
+  renderPoemStep();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+renderPoemStep();
+
+/* start sparkles on gentle taps to keep it alive but not clutter */
+document.addEventListener("pointerdown",(e)=>{
+  // very light chance so it doesn't spam
+  if(Math.random()<0.10) sparkAt(e.clientX,e.clientY);
+},{passive:true});
+</script>
+
+</body>
+</html>

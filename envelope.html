@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>April 2 💜</title>
+
+<style>
+
+body{
+    margin:0;
+    background:linear-gradient(135deg,#4b0082,#dda0dd);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Poppins, sans-serif;
+    color:white;
+}
+
+.box{
+    text-align:center;
+    background:rgba(255,255,255,0.15);
+    padding:40px;
+    border-radius:25px;
+}
+
+input{
+    padding:10px;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    margin:10px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    color:#4b0082;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>✉️ April 2</h1>
+
+<p>This opens on your birthday 💜</p>
+
+<input type="password" id="pass" placeholder="Password">
+
+<br>
+
+<button onclick="check()">Open</button>
+<button onclick="goBack()">Back</button>
+
+</div>
+
+<script>
+
+function check(){
+
+let p=document.getElementById("pass").value;
+
+if(p==="2/4"){
+    window.location.href="birthday.html";
+}
+else{
+    alert("Not yet 💜");
+}
+
+}
+
+function goBack(){
+    window.location.href="rose.html";
+}
+
+</script>
+
+</body>
+</html>
